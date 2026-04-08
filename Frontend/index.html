@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyShare — Share Knowledge. Ace Together.</title>
+  <meta name="description" content="StudyShare is the ultimate student resource sharing platform. Upload notes, PDFs, and academic resources. Discover what your peers are sharing." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+
+  <style>
+    /* ── Landing-specific styles ── */
+    body { overflow-x: hidden; }
+
+    /* Navbar */
+    .landing-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 72px;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--sp-8);
+      gap: var(--sp-8);
+      background: rgba(13, 10, 39, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: var(--transition-base);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-6);
+      margin-left: auto;
+    }
+
+    .nav-link {
+      color: var(--on-surface-variant);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      transition: var(--transition-fast);
+    }
+
+    .nav-link:hover { color: var(--on-surface); }
+
+    .nav-ctas {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 var(--sp-8);
+      padding-top: 72px;
+      overflow: hidden;
+    }
+
+    /* Animated background orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(80px);
+    }
+
+    .hero-orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(132, 85, 239, 0.25) 0%, transparent 70%);
+      top: -200px; right: 100px;
+      animation: orbPulse 8s ease-in-out infinite;
+    }
+
+    .hero-orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(99, 60, 180, 0.2) 0%, transparent 70%);
+      bottom: 0; left: 150px;
+      animation: orbPulse 10s ease-in-out 2s infinite;
+    }
+
+    .hero-orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(186, 158, 255, 0.1) 0%, transparent 70%);
+      top: 30%; left: 40%;
+      animation: orbPulse 12s ease-in-out 4s infinite;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-16);
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: 0.4rem 1rem;
+      background: rgba(132, 85, 239, 0.12);
+      border: 1px solid rgba(132, 85, 239, 0.25);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--sp-6);
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin-bottom: var(--sp-6);
+    }
+
+    .hero-title .highlight {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: var(--text-lg);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+      margin-bottom: var(--sp-10);
+      max-width: 480px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+      flex-wrap: wrap;
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Floating resource card mockup */
+    .floating-card-group {
+      position: relative;
+      width: 420px;
+      height: 420px;
+    }
+
+    .floating-card {
+      position: absolute;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--sp-5);
+      box-shadow: var(--shadow-glow-md);
+    }
+
+    .fc-main {
+      width: 300px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: float 5s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .fc-secondary {
+      width: 210px;
+      top: 0; right: 0;
+      animation: floatReverse 6s ease-in-out infinite 1s;
+      z-index: 2;
+    }
+
+    .fc-tertiary {
+      width: 200px;
+      bottom: 10px; left: 0;
+      animation: float 7s ease-in-out infinite 2s;
+      z-index: 2;
+    }
+
+    .fc-thumb {
+      height: 100px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin-bottom: var(--sp-3);
+    }
+
+    .fc-title {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--sp-1);
+    }
+
+    .fc-sub {
+      font-size: var(--text-xs);
+      color: var(--on-surface-variant);
+    }
+
+    .fc-stats {
+      display: flex;
+      gap: var(--sp-3);
+      margin-top: var(--sp-3);
+      font-size: var(--text-xs);
+      color: var(--on-surface-variant);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      padding: var(--sp-10) var(--sp-8);
+      position: relative;
+      z-index: 2;
+    }
+
+    .stats-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-6);
+    }
+
+    .stats-item {
+      text-align: center;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--sp-8) var(--sp-6);
+      transition: var(--transition-base);
+    }
+
+    .stats-item:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-glow-md);
+      transform: translateY(-3px);
+    }
+
+    .stats-number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: var(--sp-2);
+    }
+
+    .stats-label {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: var(--sp-16) var(--sp-8);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-label {
+      text-align: center;
+      color: var(--primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--sp-3);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: var(--text-4xl);
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.03em;
+      margin-bottom: var(--sp-4);
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: var(--text-base);
+      color: var(--on-surface-variant);
+      max-width: 500px;
+      margin: 0 auto var(--sp-12);
+    }
+
+    .features-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-6);
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--sp-8);
+      transition: var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad-primary);
+      opacity: 0;
+      transition: var(--transition-base);
+    }
+
+    .feature-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-glow-md);
+      transform: translateY(-5px);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--grad-primary);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: var(--sp-5);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--sp-3);
+    }
+
+    .feature-desc {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* ── TRENDING SECTION ── */
+    .trending {
+      padding: var(--sp-16) var(--sp-8);
+      position: relative;
+      z-index: 2;
+    }
+
+    .trending-scroll {
+      display: flex;
+      gap: var(--sp-5);
+      overflow-x: auto;
+      padding-bottom: var(--sp-4);
+      scroll-snap-type: x mandatory;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .trending-scroll::-webkit-scrollbar { display: none; }
+
+    .trending-card {
+      flex-shrink: 0;
+      width: 260px;
+      scroll-snap-align: start;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur-sm);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: var(--transition-base);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .trending-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-glow-md);
+      transform: translateY(-4px);
+    }
+
+    .trending-thumb {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .trending-body {
+      padding: var(--sp-4);
+    }
+
+    .trending-card-title {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--sp-1);
+    }
+
+    .trending-card-sub {
+      font-size: var(--text-xs);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--sp-3);
+    }
+
+    .trending-card-stats {
+      display: flex;
+      gap: var(--sp-3);
+      font-size: var(--text-xs);
+      color: var(--on-surface-variant);
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: var(--sp-20) var(--sp-8);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--sp-16) var(--sp-12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-orb {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(132, 85, 239, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-size: var(--text-4xl);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--on-surface);
+      margin-bottom: var(--sp-4);
+    }
+
+    /* ── FOOTER ── */
+    .landing-footer {
+      padding: var(--sp-10) var(--sp-8) var(--sp-8);
+      border-top: 1px solid rgba(71, 68, 100, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-4);
+    }
+
+    .footer-copy {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--sp-6);
+    }
+
+    .footer-links a {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+      transition: var(--transition-fast);
+    }
+
+    .footer-links a:hover { color: var(--primary); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-right { display: none; }
+      .hero-subtitle { max-width: 100%; }
+      .hero-ctas { justify-content: center; }
+      .hero-title { font-size: 3rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; max-width: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ── NAVBAR ── -->
+  <nav class="landing-nav" id="landing-nav">
+    <a href="index.html" class="navbar-logo"><i class="fas fa-graduation-cap" style="margin-right:8px;"></i>StudyShare</a>
+    <div class="nav-links">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="browse.html" class="nav-link">Browse</a>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+    <div class="nav-ctas">
+      <a href="login.html" class="btn btn-secondary btn-sm">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <div class="hero-inner">
+      <!-- Left -->
+      <div>
+        <div class="hero-eyebrow animate-fade-down">
+          <i class="fas fa-star"></i> Free for All Students
+        </div>
+        <h1 class="hero-title animate-fade-up">
+          Share<br/><span class="highlight">Knowledge.</span><br/>Ace Together.
+        </h1>
+        <p class="hero-subtitle animate-fade-up delay-200">
+          Upload notes, PDFs, and resources. Discover what your peers are sharing. Build your academic community — one resource at a time.
+        </p>
+        <div class="hero-ctas animate-fade-up delay-300">
+          <a href="browse.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-compass"></i> Browse Resources
+          </a>
+          <a href="register.html" class="btn btn-secondary btn-lg">
+            <i class="fas fa-upload"></i> Start Uploading
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Floating card mockup -->
+      <div class="hero-right">
+        <div class="floating-card-group animate-fade-left delay-400">
+          <!-- Main card -->
+          <div class="floating-card fc-main">
+            <div class="fc-thumb" style="background: var(--grad-primary);">📄</div>
+            <div class="badge badge-type-pdf" style="margin-bottom:8px;">PDF</div>
+            <div class="fc-title">Advanced Calculus — Complete Notes</div>
+            <div class="fc-sub">Uploaded by Riya Sharma</div>
+            <div class="fc-stats">
+              <span><i class="fas fa-download"></i> 1.2k</span>
+              <span><i class="fas fa-heart"></i> 348</span>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="floating-card fc-secondary">
+            <div class="fc-thumb" style="background: var(--grad-teal); height:70px; font-size:1.8rem;">💻</div>
+            <div class="fc-title" style="font-size:var(--text-xs);">DSA Cheat Sheet</div>
+            <div class="fc-sub">CS · 892 downloads</div>
+          </div>
+          <!-- Card 3 -->
+          <div class="floating-card fc-tertiary">
+            <div class="fc-thumb" style="background: var(--grad-gold); height:70px; font-size:1.8rem;">⚛️</div>
+            <div class="fc-title" style="font-size:var(--text-xs);">Quantum Mechanics</div>
+            <div class="fc-sub">Physics · 567 downloads</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ── -->
+  <section class="stats-bar">
+    <div class="stats-grid">
+      <div class="stats-item reveal">
+        <div class="stats-number" data-counter="12400" data-suffix="+">12,400+</div>
+        <div class="stats-label"><i class="fas fa-file-alt" style="color:var(--primary);margin-right:6px;"></i> Resources Shared</div>
+      </div>
+      <div class="stats-item reveal delay-200">
+        <div class="stats-number" data-counter="3200" data-suffix="+">3,200+</div>
+        <div class="stats-label"><i class="fas fa-users" style="color:var(--primary);margin-right:6px;"></i> Active Students</div>
+      </div>
+      <div class="stats-item reveal delay-400">
+        <div class="stats-number" data-counter="98" data-suffix="%">98%</div>
+        <div class="stats-label"><i class="fas fa-smile" style="color:var(--primary);margin-right:6px;"></i> Satisfaction Rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="features" id="features">
+    <p class="section-label reveal">Why StudyShare?</p>
+    <h2 class="section-title reveal">Everything You Need to</h2>
+    <p class="section-sub reveal">Everything a student needs to share, discover, and ace academics — all in one beautifully designed platform.</p>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-upload"></i></div>
+        <h3 class="feature-title">Upload &amp; Share</h3>
+        <p class="feature-desc">Drag and drop PDFs, notes, images, and links. Your resources are ready for your peers instantly. Track downloads and impact.</p>
+      </div>
+      <div class="feature-card reveal delay-200">
+        <div class="feature-icon"><i class="fas fa-search"></i></div>
+        <h3 class="feature-title">Smart Search</h3>
+        <p class="feature-desc">Find exactly what you need with full-text search, subject filters, resource type filters, and smart trending suggestions.</p>
+      </div>
+      <div class="feature-card reveal delay-400">
+        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+        <h3 class="feature-title">Likes &amp; Bookmarks</h3>
+        <p class="feature-desc">Like the resources that helped you. Bookmark them for later. Build your personal academic library, organized by you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRENDING ── -->
+  <section class="trending">
+    <p class="section-label reveal">Top Resources</p>
+    <h2 class="section-title reveal">Trending This Week</h2>
+
+    <div class="trending-scroll" id="trending-list">
+      <!-- Cards rendered dynamically; static placeholders: -->
+      <a href="resource.html?id=1" class="trending-card">
+        <div class="trending-thumb" style="background:var(--grad-primary);">📄</div>
+        <div class="trending-body">
+          <div class="trending-card-title">Calculus III — Complete Notes</div>
+          <div class="trending-card-sub">Mathematics · Year 2</div>
+          <div class="trending-card-stats">
+            <span><i class="fas fa-download"></i> 1.2k</span>
+            <span><i class="fas fa-heart"></i> 348</span>
+          </div>
+        </div>
+      </a>
+      <a href="resource.html?id=2" class="trending-card">
+        <div class="trending-thumb" style="background:var(--grad-teal);">💻</div>
+        <div class="trending-body">
+          <div class="trending-card-title">DSA Master Cheat Sheet</div>
+          <div class="trending-card-sub">Computer Science · Year 3</div>
+          <div class="trending-card-stats">
+            <span><i class="fas fa-download"></i> 892</span>
+            <span><i class="fas fa-heart"></i> 225</span>
+          </div>
+        </div>
+      </a>
+      <a href="resource.html?id=3" class="trending-card">
+        <div class="trending-thumb" style="background:var(--grad-gold);">⚛️</div>
+        <div class="trending-body">
+          <div class="trending-card-title">Quantum Mechanics Summary</div>
+          <div class="trending-card-sub">Physics · Year 3</div>
+          <div class="trending-card-stats">
+            <span><i class="fas fa-download"></i> 567</span>
+            <span><i class="fas fa-heart"></i> 189</span>
+          </div>
+        </div>
+      </a>
+      <a href="resource.html?id=4" class="trending-card">
+        <div class="trending-thumb" style="background:var(--grad-rose);">🧪</div>
+        <div class="trending-body">
+          <div class="trending-card-title">Organic Chemistry Reactions</div>
+          <div class="trending-card-sub">Chemistry · Year 2</div>
+          <div class="trending-card-stats">
+            <span><i class="fas fa-download"></i> 445</span>
+            <span><i class="fas fa-heart"></i> 132</span>
+          </div>
+        </div>
+      </a>
+      <a href="resource.html?id=5" class="trending-card">
+        <div class="trending-thumb" style="background:var(--grad-emerald);">🧬</div>
+        <div class="trending-body">
+          <div class="trending-card-title">Cell Biology Diagrams</div>
+          <div class="trending-card-sub">Biology · Year 1</div>
+          <div class="trending-card-stats">
+            <span><i class="fas fa-download"></i> 398</span>
+            <span><i class="fas fa-heart"></i> 78</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── CTA SECTION ── -->
+  <section class="cta-section" id="about">
+    <div class="cta-box reveal">
+      <div class="cta-orb"></div>
+      <div class="hero-eyebrow" style="display:inline-flex; margin-bottom:var(--sp-6);">
+        <i class="fas fa-rocket"></i> Get Started Free
+      </div>
+      <h2 class="cta-title">Ready to ace your academics?</h2>
+      <p style="color:var(--on-surface-variant); margin-bottom:var(--sp-8); font-size:var(--text-base);">Join thousands of students already sharing knowledge on StudyShare.</p>
+      <div style="display:flex; justify-content:center; gap:var(--sp-4); flex-wrap:wrap;">
+        <a href="register.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-user-plus"></i> Create Free Account
+        </a>
+        <a href="browse.html" class="btn btn-secondary btn-lg">
+          <i class="fas fa-eye"></i> Browse Without Account
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="navbar-logo" style="-webkit-text-fill-color:unset; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; font-size:var(--text-xl);">
+          <i class="fas fa-graduation-cap"></i> StudyShare
+        </div>
+        <p class="footer-copy" style="margin-top:6px;">© 2026 StudyShare. Built for students.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+        <a href="browse.html">Browse</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    // Redirect to dashboard if already logged in
+    if (Auth.isLoggedIn()) {
+      document.querySelector('.nav-ctas').innerHTML = `
+        <a href="dashboard.html" class="btn btn-primary btn-sm"><i class="fas fa-th-large"></i> Dashboard</a>`;
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('landing-nav');
+      if (window.scrollY > 40) {
+        nav.style.borderBottomColor = 'rgba(174,141,255,0.2)';
+      } else {
+        nav.style.borderBottomColor = 'rgba(174,141,255,0.1)';
+      }
+    });
+  </script>
+</body>
+</html>

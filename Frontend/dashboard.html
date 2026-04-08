@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyShare — Dashboard</title>
+  <meta name="description" content="Your StudyShare dashboard. View stats, recent uploads, and trending resources." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <style>
+    .page-greeting {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.03em;
+      margin-bottom: var(--sp-1);
+    }
+
+    .page-date {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .stats-grid-dash {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-5);
+      margin-bottom: var(--sp-6);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--sp-6);
+      margin-bottom: var(--sp-6);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--sp-4);
+    }
+
+    .section-title-sm {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .upload-item {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-3);
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .upload-item:hover { background: var(--surface-highest); }
+
+    .upload-thumb {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+
+    .upload-info { flex: 1; overflow: hidden; }
+
+    .upload-title {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upload-meta {
+      font-size: var(--text-xs);
+      color: var(--on-surface-variant);
+      display: flex;
+      gap: var(--sp-3);
+      margin-top: 2px;
+    }
+
+    .upload-stat { display: flex; align-items: center; gap: 4px; }
+
+    @media (max-width: 1100px) {
+      .stats-grid-dash { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .content-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- App Layout -->
+  <div class="app-layout">
+    <!-- ── SIDEBAR ── -->
+    <aside class="app-sidebar">
+      <div class="sidebar-logo-area">
+        <div class="sidebar-logo-icon"><i class="fas fa-graduation-cap" style="color:#fff;"></i></div>
+        <span class="sidebar-logo-text">StudyShare</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Main</span>
+        <a href="dashboard.html" class="sidebar-nav-item active" id="nav-dashboard">
+          <i class="fas fa-th-large"></i> Dashboard
+        </a>
+        <a href="browse.html" class="sidebar-nav-item" id="nav-browse">
+          <i class="fas fa-compass"></i> Browse
+        </a>
+        <a href="upload.html" class="sidebar-nav-item" id="nav-upload">
+          <i class="fas fa-upload"></i> Upload
+        </a>
+        <a href="browse.html?bookmarks=1" class="sidebar-nav-item" id="nav-bookmarks">
+          <i class="fas fa-bookmark"></i> Bookmarks
+          <span class="sidebar-badge" id="bookmark-count">0</span>
+        </a>
+
+        <span class="sidebar-section-label" style="margin-top:var(--sp-4);">Account</span>
+        <a href="profile.html" class="sidebar-nav-item" id="nav-profile">
+          <i class="fas fa-user"></i> Profile
+        </a>
+        <a href="#" class="sidebar-nav-item" id="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-widget">
+          <div class="storage-info">
+            <span class="storage-label">Storage Used</span>
+            <span class="storage-amount" id="storage-label">0 MB / 500 MB</span>
+          </div>
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar-fill" id="storage-bar" style="--progress-target:10%;"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── NAVBAR ── -->
+    <header class="app-navbar">
+      <button class="navbar-icon-btn" id="sidebar-toggle" title="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="navbar-search">
+        <i class="fas fa-search navbar-search-icon"></i>
+        <input type="text" placeholder="Search resources…" id="navbar-search" />
+      </div>
+
+      <div class="navbar-actions">
+        <a href="upload.html" class="btn btn-primary btn-sm">
+          <i class="fas fa-upload"></i> Upload
+        </a>
+        <button class="navbar-icon-btn" title="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge"></span>
+        </button>
+
+        <div class="user-menu" id="user-menu">
+          <div class="user-avatar" id="nav-avatar" title="My account">U</div>
+          <div class="user-dropdown" id="nav-dropdown">
+            <div class="dropdown-header">
+              <div class="dropdown-name" id="nav-user-name">Loading…</div>
+              <div class="dropdown-email" id="nav-user-email">…</div>
+            </div>
+            <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+            <a href="upload.html" class="dropdown-item"><i class="fas fa-upload"></i> Upload Resource</a>
+            <a href="browse.html?bookmarks=1" class="dropdown-item"><i class="fas fa-bookmark"></i> Bookmarks</a>
+            <a href="#" class="dropdown-item danger" id="logout-dropdown"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="app-main">
+      <div class="page-content page-enter">
+        <!-- Greeting -->
+        <div style="margin-bottom:var(--sp-6);">
+          <h1 class="page-greeting" id="greeting">Good morning! 👋</h1>
+          <p class="page-date" id="page-date"></p>
+        </div>
+
+        <!-- ── STATS CARDS ── -->
+        <div class="stats-grid-dash" id="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-icon"><i class="fas fa-upload"></i></div>
+            <div class="stat-value" data-counter="0" id="stat-uploads">0</div>
+            <div class="stat-label">Resources Uploaded</div>
+          </div>
+          <div class="stat-card reveal delay-100">
+            <div class="stat-icon" style="background:var(--grad-teal);"><i class="fas fa-download"></i></div>
+            <div class="stat-value" data-counter="0" id="stat-downloads">0</div>
+            <div class="stat-label">Downloads Received</div>
+          </div>
+          <div class="stat-card reveal delay-200">
+            <div class="stat-icon" style="background:var(--grad-rose);"><i class="fas fa-heart"></i></div>
+            <div class="stat-value" data-counter="0" id="stat-likes">0</div>
+            <div class="stat-label">Likes Received</div>
+          </div>
+          <div class="stat-card reveal delay-300">
+            <div class="stat-icon" style="background:var(--grad-gold);"><i class="fas fa-bookmark"></i></div>
+            <div class="stat-value" data-counter="0" id="stat-bookmarks">0</div>
+            <div class="stat-label">Bookmarks</div>
+          </div>
+        </div>
+
+        <!-- ── CONTENT GRID ── -->
+        <div class="content-grid">
+          <!-- Recent Uploads -->
+          <div class="glass-card" style="padding:var(--sp-6);">
+            <div class="section-header">
+              <span class="section-title-sm"><i class="fas fa-clock" style="color:var(--primary);margin-right:8px;"></i>Your Recent Uploads</span>
+              <a href="profile.html" class="btn btn-ghost btn-sm">View All</a>
+            </div>
+            <div id="recent-uploads">
+              <!-- Skeleton -->
+              <div class="upload-item">
+                <div class="skeleton" style="width:48px;height:48px;border-radius:var(--radius-md);"></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <div class="skeleton" style="height:14px;width:70%;border-radius:4px;"></div>
+                  <div class="skeleton" style="height:10px;width:40%;border-radius:4px;"></div>
+                </div>
+              </div>
+              <div class="upload-item" style="margin-top:8px;">
+                <div class="skeleton" style="width:48px;height:48px;border-radius:var(--radius-md);"></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <div class="skeleton" style="height:14px;width:60%;border-radius:4px;"></div>
+                  <div class="skeleton" style="height:10px;width:35%;border-radius:4px;"></div>
+                </div>
+              </div>
+              <div class="upload-item" style="margin-top:8px;">
+                <div class="skeleton" style="width:48px;height:48px;border-radius:var(--radius-md);"></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <div class="skeleton" style="height:14px;width:55%;border-radius:4px;"></div>
+                  <div class="skeleton" style="height:10px;width:30%;border-radius:4px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trending -->
+          <div class="glass-card" style="padding:var(--sp-6);">
+            <div class="section-header">
+              <span class="section-title-sm"><i class="fas fa-fire" style="color:#f87171;margin-right:8px;"></i>Trending</span>
+              <a href="browse.html?sort=trending" class="btn btn-ghost btn-sm">See All</a>
+            </div>
+            <div id="trending-list">
+              <!-- Skeleton -->
+              <div class="trending-item">
+                <div class="skeleton" style="width:28px;height:28px;border-radius:4px;"></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                  <div class="skeleton" style="height:13px;width:80%;border-radius:4px;"></div>
+                  <div class="skeleton" style="height:9px;width:50%;border-radius:4px;"></div>
+                </div>
+              </div>
+              <div class="trending-item"><div class="skeleton" style="width:28px;height:28px;border-radius:4px;"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px;"><div class="skeleton" style="height:13px;width:65%;border-radius:4px;"></div><div class="skeleton" style="height:9px;width:40%;border-radius:4px;"></div></div></div>
+              <div class="trending-item"><div class="skeleton" style="width:28px;height:28px;border-radius:4px;"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px;"><div class="skeleton" style="height:13px;width:75%;border-radius:4px;"></div><div class="skeleton" style="height:9px;width:45%;border-radius:4px;"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CHART ── -->
+        <div class="glass-card reveal" style="padding:var(--sp-6);">
+          <div class="section-header">
+            <span class="section-title-sm"><i class="fas fa-chart-line" style="color:var(--primary);margin-right:8px;"></i>Upload &amp; Download Trends</span>
+            <div class="tab-bar">
+              <button class="tab-item active" id="tab-week" onclick="switchChart('week')">Week</button>
+              <button class="tab-item" id="tab-month" onclick="switchChart('month')">Month</button>
+            </div>
+          </div>
+          <div class="chart-container" style="height:280px;">
+            <canvas id="trends-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.8/dist/axios.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

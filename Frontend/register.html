@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyShare — Create Account</title>
+  <meta name="description" content="Join StudyShare and start sharing academic resources with students worldwide." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+
+  <style>
+    html, body { min-height: 100%; }
+
+    .auth-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    .auth-hero {
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 60%, #18143a 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-12);
+      overflow: hidden;
+    }
+
+    .auth-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      animation: orbPulse 8s ease-in-out infinite;
+    }
+
+    .auth-form-panel {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-8) var(--sp-12);
+      overflow-y: auto;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--sp-8);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .auth-card-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin-bottom: var(--sp-1);
+    }
+
+    .auth-card-sub {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--sp-6);
+    }
+
+    .auth-form { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-4);
+    }
+
+    .social-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--sp-3); padding: 0.7rem;
+      border-radius: var(--radius-md); font-family: var(--font-body);
+      font-size: var(--text-sm); font-weight: 600;
+      cursor: pointer; border: 1px solid var(--outline-variant);
+      background: var(--surface-high); color: var(--on-surface-variant);
+      transition: var(--transition-fast); flex: 1;
+    }
+    .social-btn:hover {
+      background: var(--surface-highest); color: var(--on-surface);
+      border-color: var(--glass-border-hover);
+    }
+
+    .auth-footer {
+      margin-top: var(--sp-6); text-align: center;
+      font-size: var(--text-sm); color: var(--on-surface-variant);
+    }
+
+    .auth-link { color: var(--primary); font-weight: 600; }
+    .auth-link:hover { color: var(--primary-fixed); }
+
+    .pw-strength {
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--surface-highest);
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .pw-strength-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.4s ease, background 0.4s ease;
+      width: 0%;
+    }
+
+    .pw-strength-label {
+      font-size: var(--text-xs);
+      color: var(--on-surface-variant);
+      margin-top: 4px;
+    }
+
+    /* Hero side */
+    .hero-logo {
+      font-family: var(--font-display);
+      font-size: var(--text-4xl);
+      font-weight: 800;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.04em;
+      margin-bottom: var(--sp-2);
+      text-align: center;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: center;
+      margin-bottom: var(--sp-8);
+      opacity: 0.9;
+      line-height: 1.4;
+      max-width: 360px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+      background: rgba(36, 32, 74, 0.5);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-4);
+    }
+
+    .step-num {
+      width: 36px; height: 36px;
+      background: var(--grad-primary);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: var(--text-sm); font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-hero    { display: none; }
+      .auth-form-panel { padding: var(--sp-6) var(--sp-4); }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <!-- ── LEFT: HERO ── -->
+    <div class="auth-hero">
+      <div class="auth-orb" style="width:400px;height:400px;background:radial-gradient(circle, rgba(132,85,239,0.3) 0%, transparent 70%);top:-100px;right:-100px;"></div>
+      <div class="auth-orb" style="width:300px;height:300px;background:radial-gradient(circle, rgba(99,60,180,0.25) 0%, transparent 70%);bottom:-50px;left:-50px;animation-delay:2s;"></div>
+
+      <div class="animate-fade-up" style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
+        <div class="hero-logo"><i class="fas fa-graduation-cap"></i> StudyShare</div>
+        <div class="hero-tagline">Start Sharing in<br/><span style="background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">3 Simple Steps</span></div>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong style="color:var(--on-surface);">Create your account</strong><br/>Free forever, no credit card needed</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text"><strong style="color:var(--on-surface);">Upload your resources</strong><br/>PDFs, notes, links, images</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text"><strong style="color:var(--on-surface);">Connect with students</strong><br/>Like, bookmark & comment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: FORM ── -->
+    <div class="auth-form-panel">
+      <div class="auth-card animate-scale-in">
+        <h1 class="auth-card-title">Create your account ✨</h1>
+        <p class="auth-card-sub">Join 3,200+ students on StudyShare</p>
+
+        <!-- Social first -->
+        <div class="flex gap-3" style="margin-bottom:var(--sp-4);">
+          <button type="button" class="social-btn">
+            <img src="https://www.google.com/favicon.ico" width="16" height="16" alt="Google" /> Google
+          </button>
+          <button type="button" class="social-btn">
+            <i class="fab fa-github"></i> GitHub
+          </button>
+        </div>
+
+        <div class="divider" style="margin-bottom:var(--sp-4);">or register with email</div>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="form-row">
+            <div class="form-group" id="group-name">
+              <label class="form-label" for="reg-name">Full Name</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user input-icon"></i>
+                <input class="neuro-input" type="text" id="reg-name" placeholder="Riya Sharma" autocomplete="name"/>
+              </div>
+              <span class="form-error" id="err-name">Name is required.</span>
+            </div>
+
+            <div class="form-group" id="group-email">
+              <label class="form-label" for="reg-email">Email</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope input-icon"></i>
+                <input class="neuro-input" type="email" id="reg-email" placeholder="you@college.edu" autocomplete="email"/>
+              </div>
+              <span class="form-error" id="err-email">Enter a valid email.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" id="group-college">
+              <label class="form-label" for="reg-college">College</label>
+              <div class="input-wrapper">
+                <i class="fas fa-university input-icon"></i>
+                <input class="neuro-input" type="text" id="reg-college" placeholder="MIT, IIT..." autocomplete="organization"/>
+              </div>
+              <span class="form-error" id="err-college">College is required.</span>
+            </div>
+
+            <div class="form-group" id="group-year">
+              <label class="form-label" for="reg-year">Year</label>
+              <select class="neuro-input filter-select" id="reg-year">
+                <option value="">Select Year</option>
+                <option value="1">Year 1</option>
+                <option value="2">Year 2</option>
+                <option value="3">Year 3</option>
+                <option value="4">Year 4</option>
+              </select>
+              <span class="form-error" id="err-year">Please select your year.</span>
+            </div>
+          </div>
+
+          <div class="form-group" id="group-password">
+            <label class="form-label" for="reg-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input class="neuro-input" type="password" id="reg-password" placeholder="At least 8 characters" autocomplete="new-password"/>
+              <button type="button" class="input-action" id="toggle-pass" title="Show/hide">
+                <i class="fas fa-eye" id="eye-icon"></i>
+              </button>
+            </div>
+            <div class="pw-strength"><div class="pw-strength-fill" id="pw-fill"></div></div>
+            <div class="pw-strength-label" id="pw-label"></div>
+            <span class="form-error" id="err-password">Password must be at least 8 characters.</span>
+          </div>
+
+          <div class="form-group" id="group-confirm">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input class="neuro-input" type="password" id="reg-confirm" placeholder="Re-enter password" autocomplete="new-password"/>
+            </div>
+            <span class="form-error" id="err-confirm">Passwords do not match.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full btn-lg" id="reg-btn">
+            <span id="reg-btn-text"><i class="fas fa-user-plus"></i> Create Account</span>
+            <span id="reg-btn-loader" class="hidden"><i class="fas fa-circle-notch animate-spin"></i> Creating...</span>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html" class="auth-link">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    Auth.requireGuest();
+
+    // Password toggle
+    document.getElementById('toggle-pass').addEventListener('click', function () {
+      const input = document.getElementById('reg-password');
+      const icon  = document.getElementById('eye-icon');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      icon.className = input.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+    });
+
+    // Password strength
+    document.getElementById('reg-password').addEventListener('input', function () {
+      const val = this.value;
+      const fill = document.getElementById('pw-fill');
+      const label = document.getElementById('pw-label');
+      let strength = 0;
+      if (val.length >= 8) strength++;
+      if (/[A-Z]/.test(val)) strength++;
+      if (/[0-9]/.test(val)) strength++;
+      if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+      const configs = [
+        { w: '0%', c: 'transparent', t: '' },
+        { w: '25%', c: '#ef4444', t: 'Weak' },
+        { w: '50%', c: '#f59e0b', t: 'Fair' },
+        { w: '75%', c: '#3b82f6', t: 'Good' },
+        { w: '100%', c: '#22c55e', t: 'Strong' },
+      ];
+      fill.style.width = configs[strength].w;
+      fill.style.background = configs[strength].c;
+      label.textContent = configs[strength].t;
+      label.style.color = configs[strength].c;
+    });
+
+    // Validation
+    function validate() {
+      let ok = true;
+      const fields = [
+        { id: 'reg-name',    group: 'group-name',    errId: 'err-name',     check: v => v.trim().length >= 2 },
+        { id: 'reg-email',   group: 'group-email',   errId: 'err-email',    check: v => /^\S+@\S+\.\S+$/.test(v) },
+        { id: 'reg-college', group: 'group-college', errId: 'err-college',  check: v => v.trim().length >= 2 },
+        { id: 'reg-year',    group: 'group-year',    errId: 'err-year',     check: v => !!v },
+        { id: 'reg-password',group: 'group-password',errId: 'err-password', check: v => v.length >= 8 },
+      ];
+
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const g  = document.getElementById(f.group);
+        g.classList.remove('has-error');
+        if (!f.check(el.value)) { g.classList.add('has-error'); ok = false; }
+      });
+
+      const pass    = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      const cg      = document.getElementById('group-confirm');
+      cg.classList.remove('has-error');
+      if (pass !== confirm) { cg.classList.add('has-error'); ok = false; }
+
+      return ok;
+    }
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      const btn    = document.getElementById('reg-btn');
+      const text   = document.getElementById('reg-btn-text');
+      const loader = document.getElementById('reg-btn-loader');
+
+      btn.disabled = true;
+      text.classList.add('hidden');
+      loader.classList.remove('hidden');
+
+      try {
+        await Auth.register({
+          name:     document.getElementById('reg-name').value.trim(),
+          email:    document.getElementById('reg-email').value.trim(),
+          password: document.getElementById('reg-password').value,
+          college:  document.getElementById('reg-college').value.trim(),
+          year:     parseInt(document.getElementById('reg-year').value, 10),
+        });
+        Toast.success('Account created! Redirecting to dashboard…');
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+      } catch (err) {
+        Toast.error(err.message || 'Registration failed. Please try again.');
+        btn.disabled = false;
+        text.classList.remove('hidden');
+        loader.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

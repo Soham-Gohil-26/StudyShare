@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyShare — Browse Resources</title>
+  <meta name="description" content="Browse thousands of student-shared academic resources. Filter by subject, type, and year." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <style>
+    .browse-layout {
+      display: flex;
+      gap: var(--sp-6);
+      padding: var(--sp-6);
+      align-items: flex-start;
+    }
+
+    .browse-main { flex: 1; min-width: 0; }
+
+    .browse-title {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.03em;
+      margin-bottom: var(--sp-1);
+    }
+
+    .browse-sub {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--sp-6);
+    }
+
+    .search-bar-lg {
+      display: flex;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-5);
+    }
+
+    .search-bar-lg .search-wrap {
+      flex: 1; position: relative;
+    }
+
+    .search-bar-lg input {
+      background: var(--surface-high);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-xl);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      padding: 0.75rem 1rem 0.75rem 2.8rem;
+      width: 100%;
+      outline: none;
+      transition: var(--transition-base);
+    }
+
+    .search-bar-lg input:focus {
+      border-color: var(--primary-dim);
+      background: var(--surface-highest);
+      box-shadow: 0 0 0 3px rgba(132, 85, 239, 0.15);
+    }
+
+    .search-bar-lg .si {
+      position: absolute; left: 1rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--on-surface-variant);
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-5);
+    }
+
+    .skeleton-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    @media (max-width: 1100px) {
+      .resources-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-sidebar { width: 240px; }
+    }
+
+    @media (max-width: 768px) {
+      .browse-layout { flex-direction: column; }
+      .filter-sidebar { width: 100%; position: static; }
+      .resources-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- ── SIDEBAR ── -->
+    <aside class="app-sidebar">
+      <div class="sidebar-logo-area">
+        <div class="sidebar-logo-icon"><i class="fas fa-graduation-cap" style="color:#fff;"></i></div>
+        <span class="sidebar-logo-text">StudyShare</span>
+      </div>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Main</span>
+        <a href="dashboard.html" class="sidebar-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="browse.html" class="sidebar-nav-item active"><i class="fas fa-compass"></i> Browse</a>
+        <a href="upload.html" class="sidebar-nav-item"><i class="fas fa-upload"></i> Upload</a>
+        <a href="browse.html?bookmarks=1" class="sidebar-nav-item"><i class="fas fa-bookmark"></i> Bookmarks</a>
+        <span class="sidebar-section-label" style="margin-top:var(--sp-4);">Account</span>
+        <a href="profile.html" class="sidebar-nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="#" class="sidebar-nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="storage-widget">
+          <div class="storage-info">
+            <span class="storage-label">Storage</span>
+            <span class="storage-amount">24 MB / 500 MB</span>
+          </div>
+          <div class="progress-bar-wrapper"><div class="progress-bar-fill" style="--progress-target:5%;"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── NAVBAR ── -->
+    <header class="app-navbar">
+      <button class="navbar-icon-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+      <div class="navbar-search">
+        <i class="fas fa-search navbar-search-icon"></i>
+        <input type="text" placeholder="Search resources…" id="navbar-search" />
+      </div>
+      <div class="navbar-actions">
+        <a href="upload.html" class="btn btn-primary btn-sm"><i class="fas fa-upload"></i> Upload</a>
+        <button class="navbar-icon-btn"><i class="fas fa-bell"></i><span class="notif-badge"></span></button>
+        <div class="user-menu" id="user-menu">
+          <div class="user-avatar" id="nav-avatar" title="Account">U</div>
+          <div class="user-dropdown" id="nav-dropdown">
+            <div class="dropdown-header">
+              <div class="dropdown-name" id="nav-user-name">Loading…</div>
+              <div class="dropdown-email" id="nav-user-email">…</div>
+            </div>
+            <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+            <a href="upload.html" class="dropdown-item"><i class="fas fa-upload"></i> Upload</a>
+            <a href="#" class="dropdown-item danger" id="logout-dropdown"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── MAIN ── -->
+    <main class="app-main">
+      <div class="browse-layout page-enter">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar">
+          <div class="filter-card">
+            <div class="filter-header">
+              <span class="filter-title"><i class="fas fa-sliders-h" style="color:var(--primary);margin-right:8px;"></i>Filters</span>
+              <button class="filter-clear" id="clear-filters">Clear All</button>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-section-label">Subject</div>
+              <select class="filter-select" id="filter-subject">
+                <option value="">All Subjects</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="Economics">Economics</option>
+                <option value="Engineering">Engineering</option>
+              </select>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-section-label">Resource Type</div>
+              <div class="filter-chips">
+                <span class="filter-chip" data-type="PDF">📄 PDF</span>
+                <span class="filter-chip" data-type="NOTE">📝 Note</span>
+                <span class="filter-chip" data-type="LINK">🔗 Link</span>
+                <span class="filter-chip" data-type="IMAGE">🖼️ Image</span>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-section-label">Academic Year</div>
+              <div class="filter-radio-group" id="year-filters">
+                <label class="filter-radio"><input type="radio" name="year" value="" checked> All Years</label>
+                <label class="filter-radio"><input type="radio" name="year" value="1"> Year 1</label>
+                <label class="filter-radio"><input type="radio" name="year" value="2"> Year 2</label>
+                <label class="filter-radio"><input type="radio" name="year" value="3"> Year 3</label>
+                <label class="filter-radio"><input type="radio" name="year" value="4"> Year 4</label>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-section-label">Sort By</div>
+              <select class="filter-select" id="filter-sort">
+                <option value="newest">Newest First</option>
+                <option value="mostLiked">Most Liked</option>
+                <option value="mostDownloaded">Most Downloaded</option>
+                <option value="trending">Trending</option>
+              </select>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-section-label">College</div>
+              <div class="input-wrapper">
+                <i class="fas fa-university input-icon"></i>
+                <input class="neuro-input" type="text" id="filter-college" placeholder="e.g. MIT" />
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full" id="apply-filters">
+              <i class="fas fa-check"></i> Apply Filters
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Resources Area -->
+        <div class="browse-main">
+          <h1 class="browse-title">Browse Resources</h1>
+          <p class="browse-sub">Discover notes and resources shared by students</p>
+
+          <!-- Search + View toggle -->
+          <div class="search-bar-lg">
+            <div class="search-wrap">
+              <i class="fas fa-search si"></i>
+              <input type="text" id="browse-search" placeholder="Search by title, subject, or tags…" />
+            </div>
+            <div class="view-toggle">
+              <button class="view-toggle-btn active" id="view-grid" title="Grid view"><i class="fas fa-th"></i></button>
+              <button class="view-toggle-btn" id="view-list" title="List view"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+
+          <div class="results-header">
+            <span class="results-count" id="results-count">Loading resources…</span>
+          </div>
+
+          <!-- Resources Grid -->
+          <div class="resources-grid" id="resources-grid">
+            <!-- Skeleton cards -->
+            <div class="skeleton-card"><div class="skeleton" style="height:160px;border-radius:0;"></div><div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:8px;"><div class="skeleton" style="height:14px;width:80%;"></div><div class="skeleton" style="height:10px;width:50%;"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton" style="height:160px;border-radius:0;"></div><div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:8px;"><div class="skeleton" style="height:14px;width:70%;"></div><div class="skeleton" style="height:10px;width:40%;"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton" style="height:160px;border-radius:0;"></div><div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:8px;"><div class="skeleton" style="height:14px;width:75%;"></div><div class="skeleton" style="height:10px;width:45%;"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton" style="height:160px;border-radius:0;"></div><div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:8px;"><div class="skeleton" style="height:14px;width:65%;"></div><div class="skeleton" style="height:10px;width:35%;"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton" style="height:160px;border-radius:0;"></div><div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:8px;"><div class="skeleton" style="height:14px;width:80%;"></div><div class="skeleton" style="height:10px;width:50%;"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton" style="height:160px;border-radius:0;"></div><div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:8px;"><div class="skeleton" style="height:14px;width:60%;"></div><div class="skeleton" style="height:10px;width:30%;"></div></div></div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.8/dist/axios.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/browse.js"></script>
+</body>
+</html>

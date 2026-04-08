@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyShare — Upload Resource</title>
+  <meta name="description" content="Upload and share your academic resources on StudyShare." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <style>
+    .upload-content {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: var(--sp-6);
+      padding: var(--sp-6);
+    }
+
+    .upload-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--sp-8);
+    }
+
+    .upload-card-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.03em;
+      margin-bottom: var(--sp-1);
+    }
+
+    .upload-card-sub {
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--sp-6);
+    }
+
+    .upload-form { display: flex; flex-direction: column; gap: var(--sp-5); }
+
+    .form-row-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-4);
+    }
+
+    .preview-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      position: sticky;
+      top: calc(var(--navbar-h) + var(--sp-6));
+    }
+
+    .preview-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--sp-5);
+    }
+
+    .preview-title {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--sp-4);
+    }
+
+    .preview-resource-thumb {
+      height: 140px;
+      border-radius: var(--radius-md);
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: var(--sp-4);
+    }
+
+    .preview-resource-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--sp-2);
+    }
+
+    .tips-card {
+      background: var(--surface-container);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--sp-5);
+    }
+
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-2);
+      font-size: var(--text-sm);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--sp-3);
+    }
+
+    .tip-item:last-child { margin-bottom: 0; }
+
+    .tip-icon {
+      color: var(--primary);
+      font-size: 0.8rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .file-preview {
+      background: var(--surface-high);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: var(--sp-3) var(--sp-4);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .file-preview-icon { font-size: 1.8rem; }
+    .file-preview-info { flex: 1; overflow: hidden; }
+    .file-preview-name { font-size: var(--text-sm); font-weight: 600; color: var(--on-surface); white-space: nowrap; overflow:hidden; text-overflow: ellipsis; }
+    .file-preview-size { font-size: var(--text-xs); color: var(--on-surface-variant); }
+    .file-remove { background:none; border:none; color:var(--on-surface-variant); cursor:pointer; font-size:1rem; transition:var(--transition-fast); }
+    .file-remove:hover { color: var(--error); }
+
+    @media (max-width: 960px) {
+      .upload-content { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+      .form-row-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-logo-area">
+        <div class="sidebar-logo-icon"><i class="fas fa-graduation-cap" style="color:#fff;"></i></div>
+        <span class="sidebar-logo-text">StudyShare</span>
+      </div>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Main</span>
+        <a href="dashboard.html" class="sidebar-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="browse.html" class="sidebar-nav-item"><i class="fas fa-compass"></i> Browse</a>
+        <a href="upload.html" class="sidebar-nav-item active"><i class="fas fa-upload"></i> Upload</a>
+        <a href="browse.html?bookmarks=1" class="sidebar-nav-item"><i class="fas fa-bookmark"></i> Bookmarks</a>
+        <span class="sidebar-section-label" style="margin-top:var(--sp-4);">Account</span>
+        <a href="profile.html" class="sidebar-nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="#" class="sidebar-nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="storage-widget">
+          <div class="storage-info"><span class="storage-label">Storage</span><span class="storage-amount">24 MB / 500 MB</span></div>
+          <div class="progress-bar-wrapper"><div class="progress-bar-fill" style="--progress-target:5%;"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <header class="app-navbar">
+      <button class="navbar-icon-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+      <div class="navbar-search"><i class="fas fa-search navbar-search-icon"></i><input type="text" placeholder="Search resources…" /></div>
+      <div class="navbar-actions">
+        <button class="navbar-icon-btn"><i class="fas fa-bell"></i><span class="notif-badge"></span></button>
+        <div class="user-menu" id="user-menu">
+          <div class="user-avatar" id="nav-avatar">U</div>
+          <div class="user-dropdown" id="nav-dropdown">
+            <div class="dropdown-header"><div class="dropdown-name" id="nav-user-name">Loading…</div><div class="dropdown-email" id="nav-user-email">…</div></div>
+            <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+            <a href="#" class="dropdown-item danger" id="logout-dropdown"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="upload-content page-enter">
+        <!-- Upload Form -->
+        <div class="upload-card">
+          <h1 class="upload-card-title">Upload Resource</h1>
+          <p class="upload-card-sub">Share your knowledge with 3,200+ students</p>
+
+          <form class="upload-form" id="upload-form" novalidate>
+            <!-- Drop Zone -->
+            <div class="drop-zone-area drop-zone" id="drop-zone">
+              <div class="drop-zone-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+              <div class="drop-zone-title">Drop your file here</div>
+              <p class="drop-zone-sub">or <span id="browse-file-link">browse to upload</span></p>
+              <div class="file-types">
+                <span class="badge badge-type-pdf">PDF</span>
+                <span class="badge badge-type-note">DOCX</span>
+                <span class="badge badge-type-image">PNG/JPG</span>
+                <span class="badge badge-type-link">LINK</span>
+              </div>
+              <p class="drop-zone-sub" style="margin-top:var(--sp-2);font-size:var(--text-xs);">Max file size: 50 MB</p>
+              <input type="file" id="file-input" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.gif,.ppt,.pptx" class="hidden" />
+            </div>
+
+            <!-- File Preview -->
+            <div id="file-preview-area" class="hidden">
+              <div class="file-preview" id="file-preview">
+                <span class="file-preview-icon" id="file-icon">📄</span>
+                <div class="file-preview-info">
+                  <div class="file-preview-name" id="file-name">filename.pdf</div>
+                  <div class="file-preview-size" id="file-size">0 KB</div>
+                </div>
+                <button type="button" class="file-remove" id="remove-file" title="Remove file">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- OR: Link type -->
+            <div class="form-group">
+              <label class="form-label">Resource URL <span style="font-weight:400;color:var(--on-surface-variant);">(for links)</span></label>
+              <div class="input-wrapper">
+                <i class="fas fa-link input-icon"></i>
+                <input class="neuro-input" type="url" id="resource-url" placeholder="https://..." />
+              </div>
+            </div>
+
+            <!-- Title & Type -->
+            <div class="form-row-grid">
+              <div class="form-group" id="group-title">
+                <label class="form-label" for="resource-title">Title *</label>
+                <input class="neuro-input" type="text" id="resource-title" placeholder="e.g. Calculus III Notes" />
+                <span class="form-error" id="err-title">Title is required.</span>
+              </div>
+
+              <div class="form-group" id="group-type">
+                <label class="form-label" for="resource-type">Resource Type *</label>
+                <select class="neuro-input filter-select" id="resource-type" style="background-color:var(--surface-container);">
+                  <option value="">Select Type</option>
+                  <option value="PDF">📄 PDF</option>
+                  <option value="NOTE">📝 Note</option>
+                  <option value="LINK">🔗 Link</option>
+                  <option value="IMAGE">🖼️ Image</option>
+                </select>
+                <span class="form-error" id="err-type">Please select a type.</span>
+              </div>
+            </div>
+
+            <!-- Subject & Year -->
+            <div class="form-row-grid">
+              <div class="form-group" id="group-subject">
+                <label class="form-label" for="resource-subject">Subject *</label>
+                <select class="neuro-input filter-select" id="resource-subject" style="background-color:var(--surface-container);">
+                  <option value="">Select Subject</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Economics">Economics</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="form-error" id="err-subject">Subject is required.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resource-year">Academic Year</label>
+                <select class="neuro-input filter-select" id="resource-year" style="background-color:var(--surface-container);">
+                  <option value="">Select Year</option>
+                  <option value="1">Year 1</option>
+                  <option value="2">Year 2</option>
+                  <option value="3">Year 3</option>
+                  <option value="4">Year 4</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group" id="group-description">
+              <label class="form-label" for="resource-desc">Description</label>
+              <textarea class="neuro-input" id="resource-desc" rows="3" placeholder="What's in this resource? What topics does it cover?" style="resize:vertical;"></textarea>
+            </div>
+
+            <!-- Tags -->
+            <div class="form-group">
+              <label class="form-label">Tags <span style="font-weight:400;color:var(--on-surface-variant);">(press Enter or comma to add)</span></label>
+              <div class="tag-input-wrapper" id="tag-wrapper">
+                <input type="text" class="tag-real-input" id="tag-input" placeholder="Add tags…" />
+              </div>
+              <input type="hidden" id="tags-hidden" name="tags" />
+            </div>
+
+            <!-- Submit -->
+            <div class="flex gap-3">
+              <button type="submit" class="btn btn-primary btn-lg" id="upload-btn">
+                <span id="upload-btn-text"><i class="fas fa-upload"></i> Upload Resource</span>
+                <span id="upload-btn-loader" class="hidden"><i class="fas fa-circle-notch animate-spin"></i> Uploading…</span>
+              </button>
+              <a href="browse.html" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="preview-panel">
+          <div class="preview-card">
+            <div class="preview-title">Card Preview</div>
+            <div class="preview-resource-thumb" id="preview-thumb">📄</div>
+            <div class="preview-resource-title" id="preview-resource-title">Your resource title will appear here</div>
+            <div style="display:flex; gap:var(--sp-2); flex-wrap:wrap; margin-top:var(--sp-2);">
+              <span class="badge badge-primary" id="preview-subject-badge">Subject</span>
+              <span class="badge badge-type-pdf" id="preview-type-badge">Type</span>
+            </div>
+          </div>
+
+          <div class="tips-card">
+            <div class="preview-title" style="margin-bottom:var(--sp-3);">Upload Tips</div>
+            <div class="tip-item"><i class="fas fa-check-circle tip-icon"></i><span>Add a clear title so students can find it easily</span></div>
+            <div class="tip-item"><i class="fas fa-check-circle tip-icon"></i><span>Choose the correct subject and year for better filtering</span></div>
+            <div class="tip-item"><i class="fas fa-check-circle tip-icon"></i><span>Add relevant tags to boost discoverability</span></div>
+            <div class="tip-item"><i class="fas fa-check-circle tip-icon"></i><span>Write a brief description to help students decide</span></div>
+            <div class="tip-item"><i class="fas fa-check-circle tip-icon"></i><span>Max file size is 50 MB. PDFs and DOCX recommended</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.8/dist/axios.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/upload.js"></script>
+</body>
+</html>
