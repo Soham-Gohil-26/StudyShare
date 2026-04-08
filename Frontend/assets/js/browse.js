@@ -135,10 +135,9 @@ async function loadResources(params = {}) {
     if (count) count.textContent = '';
     grid.innerHTML = `
       <div class="empty-state" style="grid-column:1/-1;padding:var(--sp-16);">
-        <div class="empty-icon">⚠️</div>
-        <div class="empty-title">Could not load resources</div>
-        <p class="empty-sub">${escapeHTML(err.message)}</p>
-        <button type="button" class="btn btn-primary btn-sm" style="margin-top:var(--sp-4);" onclick="doSearch()">Retry</button>
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">No resources found</div>
+        <p class="empty-sub">Try adjusting your filters or check back later.</p>
       </div>`;
     renderPagination(0, PAGE_SIZE);
   }

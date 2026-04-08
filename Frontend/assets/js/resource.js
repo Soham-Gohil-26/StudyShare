@@ -322,9 +322,9 @@ function showPageError(message) {
   const card = document.getElementById('detail-card');
   if (card) card.innerHTML = `
     <div class="empty-state" style="padding:var(--sp-12);">
-      <div class="empty-icon">⚠️</div>
-      <div class="empty-title">Something went wrong</div>
-      <p class="empty-sub">${escapeHTML(message)}</p>
+      <div class="empty-icon">📄</div>
+      <div class="empty-title">Cannot load resource</div>
+      <p class="empty-sub">Please check your connection and try again.</p>
       <button type="button" class="btn btn-secondary" style="margin-top:var(--sp-4);" onclick="history.back()">Go Back</button>
     </div>`;
 }

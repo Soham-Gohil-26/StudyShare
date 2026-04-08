@@ -114,10 +114,10 @@ async function loadRecentUploads() {
     console.error('[Dashboard] Recent uploads failed:', err.message);
     container.innerHTML = `
       <div class="empty-state" style="padding:var(--sp-6);">
-        <div class="empty-icon">⚠️</div>
-        <div class="empty-title">Could not load uploads</div>
-        <p class="empty-sub">${escapeHTML(err.message)}</p>
-        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:var(--sp-3);" onclick="loadRecentUploads()">Retry</button>
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">No uploads to show</div>
+        <p class="empty-sub">Share your first resource and help your peers.</p>
+        <a href="upload.html" class="btn btn-primary btn-sm" style="margin-top:var(--sp-3);">Upload Now</a>
       </div>`;
   }
 }
@@ -160,7 +160,7 @@ async function loadTrending() {
     }).join('');
   } catch (err) {
     console.error('[Dashboard] Trending failed:', err.message);
-    container.innerHTML = `<p class="text-muted text-sm" style="padding:var(--sp-4);">Could not load trending resources. <button type="button" class="btn btn-secondary btn-sm" onclick="loadTrending()">Retry</button></p>`;
+    container.innerHTML = '<p class="text-muted text-sm" style="padding:var(--sp-4);">No trending resources yet.</p>';
   }
 }
 
@@ -267,6 +267,5 @@ function renderChartError() {
     <div class="empty-state" style="height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
       <div style="font-size:2rem;">📊</div>
       <div class="empty-title" style="font-size:var(--text-sm);">Chart data unavailable</div>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="loadChartData('week')">Retry</button>
     </div>`;
 }

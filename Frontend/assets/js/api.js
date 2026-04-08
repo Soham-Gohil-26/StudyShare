@@ -1,7 +1,7 @@
 /* ============================================================
    StudyShare — API Layer (Axios-based)
    All HTTP calls go through this module.
-   Base URL: http://localhost:8080/api
+   Base URL: http://localhost:5000/api
    Auth: JWT Bearer token from localStorage (via Auth.getToken())
    ─────────────────────────────────────────────────────────────
    LOAD ORDER: auth.js → api.js
@@ -10,7 +10,7 @@
    ============================================================ */
 
 const API = (() => {
-  const BASE_URL = 'http://localhost:8080/api';
+  const BASE_URL = 'http://localhost:5000/api';
 
   /* ── Axios instance ── */
   const http = axios.create({
@@ -115,7 +115,7 @@ const API = (() => {
       }
 
       if (!error.response) {
-        return Promise.reject(new Error('Cannot connect to server. Make sure Spring Boot is running on port 8080.'));
+        return Promise.reject(new Error('Cannot connect to server. Make sure the Flask backend is running on port 5000.'));
       }
 
       return Promise.reject(error);

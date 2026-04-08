@@ -127,7 +127,7 @@ async function loadUploads(userId) {
     setTimeout(() => initScrollReveal(), 100);
   } catch (err) {
     console.error('[Profile] loadUploads failed:', err.message);
-    grid.innerHTML = errorState(err.message, `loadUploads('${escapeHTML(String(userId))}')`);
+    grid.innerHTML = emptyState('📤', 'No uploads yet', `<a href="upload.html" class="btn btn-primary btn-sm" style="margin-top:var(--sp-3);">Upload First Resource</a>`);
   }
 }
 
@@ -151,7 +151,7 @@ async function loadBookmarks() {
     grid.innerHTML = bookmarks.map(r => buildResourceCard(r)).join('');
   } catch (err) {
     console.error('[Profile] loadBookmarks failed:', err.message);
-    grid.innerHTML = errorState(err.message, `loadBookmarks()`);
+    grid.innerHTML = emptyState('🔖', 'No bookmarks yet', `<a href="browse.html" class="btn btn-primary btn-sm" style="margin-top:var(--sp-3);">Browse Resources</a>`);
   }
 }
 
@@ -272,10 +272,9 @@ function showProfileError(message) {
   if (container) {
     container.innerHTML = `
       <div class="empty-state" style="padding:var(--sp-12);">
-        <div class="empty-icon">⚠️</div>
+        <div class="empty-icon">👤</div>
         <div class="empty-title">Could not load profile</div>
-        <p class="empty-sub">${escapeHTML(message)}</p>
-        <button type="button" class="btn btn-secondary" style="margin-top:var(--sp-4);" onclick="location.reload()">Retry</button>
+        <p class="empty-sub">Please check that the backend is running and try refreshing the page.</p>
       </div>`;
   }
 }
